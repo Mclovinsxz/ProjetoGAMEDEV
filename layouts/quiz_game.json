@@ -83,6 +83,16 @@
       "name": "explicacao_d",
       "type": "string",
       "value": ""
+    },
+    {
+      "name": "pontos_rodada",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "pontos_guardados",
+      "type": "number",
+      "value": 0
     }
   ],
   "instances": [
@@ -2700,9 +2710,31 @@
                     "70",
                     "1"
                   ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "pontos_rodada",
+                    "=",
+                    "Variable(certas) * 100"
+                  ]
                 }
               ],
               "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Cem pontos por acerto. A fase só libera o quiz com as oito caixas recolhidas, então o número que carrega informação é o acerto."
+                },
                 {
                   "type": "BuiltinCommonInstructions::Comment",
                   "color": {
@@ -2749,9 +2781,61 @@
                         "\"teresina\"",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"progresso\"",
+                        "\"pontos_teresina\"",
+                        "",
+                        "pontos_guardados"
+                      ]
                     }
                   ],
-                  "events": []
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Guarda a melhor marca da cidade, não a última: refazer uma fase e errar mais não pode apagar um resultado melhor já conquistado."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "pontos_rodada",
+                            ">",
+                            "Variable(pontos_guardados)"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "EcrireFichierExp"
+                          },
+                          "parameters": [
+                            "\"progresso\"",
+                            "\"pontos_teresina\"",
+                            "Variable(pontos_rodada)"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -2787,9 +2871,61 @@
                         "\"oeiras\"",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"progresso\"",
+                        "\"pontos_oeiras\"",
+                        "",
+                        "pontos_guardados"
+                      ]
                     }
                   ],
-                  "events": []
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Guarda a melhor marca da cidade, não a última: refazer uma fase e errar mais não pode apagar um resultado melhor já conquistado."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "pontos_rodada",
+                            ">",
+                            "Variable(pontos_guardados)"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "EcrireFichierExp"
+                          },
+                          "parameters": [
+                            "\"progresso\"",
+                            "\"pontos_oeiras\"",
+                            "Variable(pontos_rodada)"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -2825,9 +2961,61 @@
                         "\"parnaiba\"",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"progresso\"",
+                        "\"pontos_parnaiba\"",
+                        "",
+                        "pontos_guardados"
+                      ]
                     }
                   ],
-                  "events": []
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Guarda a melhor marca da cidade, não a última: refazer uma fase e errar mais não pode apagar um resultado melhor já conquistado."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "pontos_rodada",
+                            ">",
+                            "Variable(pontos_guardados)"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "EcrireFichierExp"
+                          },
+                          "parameters": [
+                            "\"progresso\"",
+                            "\"pontos_parnaiba\"",
+                            "Variable(pontos_rodada)"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -2863,9 +3051,61 @@
                         "\"campo_maior\"",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"progresso\"",
+                        "\"pontos_campo_maior\"",
+                        "",
+                        "pontos_guardados"
+                      ]
                     }
                   ],
-                  "events": []
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Guarda a melhor marca da cidade, não a última: refazer uma fase e errar mais não pode apagar um resultado melhor já conquistado."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "pontos_rodada",
+                            ">",
+                            "Variable(pontos_guardados)"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "EcrireFichierExp"
+                          },
+                          "parameters": [
+                            "\"progresso\"",
+                            "\"pontos_campo_maior\"",
+                            "Variable(pontos_rodada)"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -2901,9 +3141,61 @@
                         "\"srn\"",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"progresso\"",
+                        "\"pontos_srn\"",
+                        "",
+                        "pontos_guardados"
+                      ]
                     }
                   ],
-                  "events": []
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Guarda a melhor marca da cidade, não a última: refazer uma fase e errar mais não pode apagar um resultado melhor já conquistado."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "pontos_rodada",
+                            ">",
+                            "Variable(pontos_guardados)"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "EcrireFichierExp"
+                          },
+                          "parameters": [
+                            "\"progresso\"",
+                            "\"pontos_srn\"",
+                            "Variable(pontos_rodada)"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
                 },
                 {
                   "type": "BuiltinCommonInstructions::Comment",
